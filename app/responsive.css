@@ -1,0 +1,227 @@
+/* ============================================================
+   SWEET STORY — Responsive layout
+   The prototype was desktop-led. Layout-critical rules live here
+   (as classes, not inline) so media queries can override them.
+   Breakpoints: 1000px (hero stacks), 900px (footer 2-col),
+   860px (calculator stacks), 760px (nav links hide), 560px (phone).
+   ============================================================ */
+
+/* ---------- NAV ---------- */
+/* Burger is hidden on desktop; the inline links carry navigation there. */
+.ss-nav__burger {
+  display: none;
+}
+
+/* Glass dropdown — only meaningful on mobile, hidden on desktop as a safety net. */
+.ss-nav__menu {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  animation: ssRise 0.28s var(--ease-soft) both;
+}
+.ss-nav__menu a {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fg2);
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  transition: background var(--dur) var(--ease-soft), color var(--dur) var(--ease-soft);
+}
+.ss-nav__menu a:hover {
+  color: #fff;
+  background: var(--glass-fill);
+}
+
+@media (min-width: 761px) {
+  .ss-nav__menu {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ss-nav-bar {
+    padding: 18px 20px;
+  }
+  .ss-nav-links {
+    display: none;
+  }
+  .ss-nav__burger {
+    display: inline-flex;
+  }
+}
+
+/* Phone: drop the wordmark text (cupcake emblem still marks the brand) and
+   shrink the glass action buttons so the row never overflows. */
+@media (max-width: 440px) {
+  .ss-nav-bar .ss-wordmark {
+    display: none;
+  }
+  .ss-nav-bar .ss-iconbtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---------- HERO ---------- */
+.ss-hero {
+  position: relative;
+  padding: 8px 56px 64px;
+  text-align: center;
+}
+.ss-hero__headline {
+  white-space: nowrap;
+}
+.ss-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.ss-hero__col--intro {
+  max-width: 290px;
+  justify-self: start;
+  text-align: left;
+}
+.ss-hero__col--features {
+  max-width: 290px;
+  justify-self: end;
+  text-align: left;
+}
+.ss-hero__center {
+  display: flex;
+  justify-content: center;
+}
+.ss-hero__product {
+  width: min(34vw, 460px);
+}
+
+@media (max-width: 1000px) {
+  .ss-hero {
+    padding: 8px 24px 56px;
+  }
+  .ss-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+  }
+  .ss-hero__center {
+    order: 1;
+  }
+  .ss-hero__col--intro {
+    order: 2;
+    max-width: 460px;
+    justify-self: center;
+    text-align: center;
+    align-items: center;
+  }
+  .ss-hero__col--features {
+    order: 3;
+    max-width: 460px;
+    justify-self: center;
+    text-align: left;
+  }
+  .ss-hero__product {
+    width: min(64vw, 380px);
+  }
+}
+
+@media (max-width: 560px) {
+  .ss-hero {
+    padding: 8px 18px 48px;
+  }
+  .ss-hero__headline {
+    white-space: normal;
+  }
+}
+
+/* ---------- PORTFOLIO ---------- */
+.ss-portfolio {
+  padding: 88px 56px 96px;
+}
+@media (max-width: 560px) {
+  .ss-portfolio {
+    padding: 64px 20px 72px;
+  }
+}
+
+/* ---------- CAKE CALCULATOR ---------- */
+.ss-calc {
+  padding: 92px 56px 100px;
+}
+.ss-calc__panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.ss-calc__form {
+  padding: 34px 36px;
+}
+.ss-calc__estimate {
+  position: sticky;
+  top: 96px;
+}
+@media (max-width: 860px) {
+  .ss-calc {
+    padding: 72px 22px 80px;
+  }
+  .ss-calc__panel {
+    grid-template-columns: 1fr;
+  }
+  .ss-calc__estimate {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .ss-calc__form {
+    padding: 26px 22px;
+  }
+}
+
+/* ---------- ABOUT ---------- */
+.ss-about {
+  padding: 96px 56px;
+}
+@media (max-width: 560px) {
+  .ss-about {
+    padding: 64px 22px;
+  }
+}
+
+/* ---------- FOOTER ---------- */
+.ss-foot {
+  padding: 72px 56px 32px;
+}
+.ss-foot__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 36px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .ss-foot__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 560px) {
+  .ss-foot {
+    padding: 56px 22px 28px;
+  }
+  .ss-foot__grid {
+    grid-template-columns: 1fr;
+  }
+}

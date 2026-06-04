@@ -1,0 +1,267 @@
+/* ============================================================
+   SWEET STORY — Component styles
+   Requires colors_and_type.css. Class prefix: .ss-
+   ============================================================ */
+
+/* ---------- BUTTONS ---------- */
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 16px 30px;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-soft),
+              box-shadow var(--dur) var(--ease-soft),
+              background var(--dur) var(--ease-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ss-btn:active { transform: scale(0.97); }
+
+/* Primary — soft cream fill, deep-rose text (hero CTA) */
+.ss-btn--primary {
+  background: var(--cream-400);
+  color: var(--rose-900);
+  box-shadow: var(--shadow-md);
+}
+.ss-btn--primary:hover {
+  background: #fbecd6;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Filled rose — for cream/light pages */
+.ss-btn--rose {
+  background: var(--rose-600);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(196,96,122,0.36);
+}
+.ss-btn--rose:hover { background: var(--rose-700); transform: translateY(-2px); }
+
+/* Ghost on rose — glass */
+.ss-btn--glass {
+  background: var(--glass-fill-strong);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.ss-btn--glass:hover { background: rgba(255,255,255,0.4); }
+
+/* Outline on cream */
+.ss-btn--outline {
+  background: transparent;
+  color: var(--rose-800);
+  border: 1.5px solid var(--rose-300);
+}
+.ss-btn--outline:hover { border-color: var(--rose-600); color: var(--rose-900); }
+
+/* ---------- TEXT / ARROW LINK ---------- */
+.ss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-soft);
+}
+.ss-link .arrow {
+  transition: transform var(--dur) var(--ease-soft);
+}
+.ss-link:hover { color: var(--accent-strong); }
+.ss-link:hover .arrow { transform: translateX(5px); }
+
+/* ---------- GLASS ELEMENTS ---------- */
+.ss-glass {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Circular glass action button (cart / account) */
+.ss-iconbtn {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-soft), transform var(--dur-fast);
+}
+.ss-iconbtn:hover { background: var(--glass-fill-strong); }
+.ss-iconbtn:active { transform: scale(0.94); }
+
+/* ---------- NAV BAR ---------- */
+.ss-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 56px;
+  gap: var(--sp-6);
+}
+.ss-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--blush);
+}
+.ss-nav-logo .emblem { width: 44px; height: 44px; flex: none; }
+.ss-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+.ss-nav-links a {
+  color: var(--fg2);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-soft);
+}
+.ss-nav-links a:hover { color: #fff; }
+
+/* ---------- FEATURE ROW (right column) ---------- */
+.ss-feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ss-feature__thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  flex: none;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.ss-feature__title { color: #fff; font-weight: 800; font-size: 18px; line-height: 1.2; }
+.ss-feature__sub { color: var(--fg3); font-size: 15px; margin-top: 2px; }
+
+/* ---------- CATEGORY CAPSULE (floating bottom) ---------- */
+.ss-capsule {
+  display: inline-flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
+}
+.ss-capsule__item {
+  width: 74px;
+  height: 74px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-petal), background var(--dur);
+  display: flex; align-items: center; justify-content: center;
+}
+.ss-capsule__item img { width: 100%; height: 100%; object-fit: cover; }
+.ss-capsule__item:hover { transform: translateY(-4px) scale(1.03); }
+.ss-capsule__item.is-active { background: rgba(255,255,255,0.42); }
+
+/* ---------- CARD (on cream surfaces) ---------- */
+.ss-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease-soft), box-shadow var(--dur) var(--ease-soft);
+}
+.ss-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.ss-card__media { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; display: block; }
+.ss-card__body { padding: 22px 24px 26px; }
+
+/* ---------- BADGE / CHIP ---------- */
+.ss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: var(--rose-100);
+  color: var(--rose-800);
+}
+.ss-chip--gold { background: var(--gold-100); color: var(--gold-600); }
+.ss-chip--glass {
+  background: var(--glass-fill-strong);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ---------- FORM FIELD (on cream) ---------- */
+.ss-field { display: flex; flex-direction: column; gap: 8px; }
+.ss-field__label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--rose-900);
+}
+.ss-input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--rose-950);
+  background: #fff;
+  border: 1.5px solid var(--rose-200);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  transition: border-color var(--dur) var(--ease-soft), box-shadow var(--dur);
+}
+.ss-input::placeholder { color: var(--ink3); }
+.ss-input:focus {
+  outline: none;
+  border-color: var(--rose-500);
+  box-shadow: 0 0 0 4px rgba(208,122,144,0.18);
+}
+
+/* Segmented option pills (used in cake calculator) */
+.ss-seg { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.ss-seg__opt {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  border: 1.5px solid var(--rose-200);
+  color: var(--rose-800);
+  cursor: pointer;
+  transition: all var(--dur) var(--ease-soft);
+}
+.ss-seg__opt:hover { border-color: var(--rose-400); }
+.ss-seg__opt.is-active {
+  background: var(--rose-600);
+  border-color: var(--rose-600);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(196,96,122,0.32);
+}
