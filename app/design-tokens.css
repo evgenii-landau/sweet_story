@@ -20,6 +20,7 @@
   --rose-50:  #fdf2f5;
 
   /* ---------- GOLD ACCENT RAMP ---------- */
+  --gold-700: #8a5e1c;  /* text-on-light gold — AA on cream/ivory */
   --gold-600: #bd8638;  /* pressed / strong link */
   --gold-500: #cf9a52;  /* ◆ accent — links, CTAs */
   --gold-400: #dcae6e;
@@ -35,9 +36,10 @@
   --blush:     #f9dee6;  /* pale pink display text on rose bg */
 
   /* ---------- SURFACES & BACKGROUNDS ---------- */
-  /* Signature warm-rose radial: light blooms low-center, deepens at edges */
-  --bg-rose: radial-gradient(120% 95% at 50% 92%, #eaa9bc 0%, #d8859d 38%, #c1647e 70%, #aa4f6a 100%);
-  --bg-rose-soft: radial-gradient(110% 90% at 50% 100%, #f3c3d0 0%, #e3a0b4 45%, #cd7e96 100%);
+  /* Signature warm-rose radial: light blooms low-center, deepens at edges.
+     Outer stops deepened so white body text clears WCAG AA where it sits. */
+  --bg-rose: radial-gradient(120% 95% at 50% 92%, #eaa9bc 0%, #d8859d 38%, #ad4763 70%, #9c4460 100%);
+  --bg-rose-soft: radial-gradient(110% 90% at 50% 100%, #f3c3d0 0%, #c06d86 45%, #ad4763 100%);
   --bg-cream: linear-gradient(180deg, var(--ivory) 0%, var(--cream-200) 100%);
   --surface: rgba(255, 255, 255, 0.92);
   --surface-cream: var(--cream-200);
@@ -50,19 +52,21 @@
 
   /* ---------- FOREGROUND (on rose bg) ---------- */
   --fg1: #ffffff;                      /* primary text on rose */
-  --fg2: rgba(255, 255, 255, 0.86);    /* body */
-  --fg3: rgba(255, 255, 255, 0.62);    /* muted / captions */
+  --fg2: #ffffff;                      /* body — solid white for AA on rose */
+  --fg3: rgba(255, 255, 255, 0.92);    /* muted / captions — near-white for legibility */
   --fg-display: var(--blush);          /* big serif headline */
 
   /* ---------- FOREGROUND (on cream/light) ---------- */
   --ink1: var(--rose-950);
   --ink2: var(--rose-800);
-  --ink3: rgba(94, 34, 51, 0.60);
+  --ink3: rgba(94, 34, 51, 0.80);   /* muted ink — AA at small sizes on cream */
 
   /* ---------- ACCENTS / LINKS ---------- */
-  --accent: var(--gold-500);
+  /* Text accents on light surfaces (eyebrows, links) use the dark gold for AA.
+     Gold-500/600 remain available for fills and decorative use. */
+  --accent: var(--gold-700);
   --accent-strong: var(--gold-600);
-  --link: var(--gold-500);
+  --link: var(--gold-700);
 
   /* ---------- BORDERS, RADII, SHADOWS ---------- */
   --hairline: rgba(255, 255, 255, 0.30);
@@ -89,7 +93,7 @@
 
   /* ---------- MOTION ---------- */
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);   /* gentle ease-out */
-  --ease-petal: cubic-bezier(0.34, 1.32, 0.50, 1);  /* slight overshoot */
+  --ease-petal: cubic-bezier(0.22, 1, 0.36, 1);     /* quint ease-out, no overshoot */
   --dur-fast: 160ms;
   --dur: 280ms;
   --dur-slow: 560ms;

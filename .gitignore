@@ -7,3 +7,11 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .env*.local
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local tooling / AI-assistant artifacts (not part of the project)
+/.claude
+/.impeccable
+/.playwright-mcp

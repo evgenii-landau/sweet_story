@@ -1,25 +1,46 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import NavBar from "./NavBar";
 import Hero from "./Hero";
 import PortfolioGallery from "./PortfolioGallery";
 import CakeCalculator from "./CakeCalculator";
 import AboutBand from "./AboutBand";
 import Footer from "./Footer";
-import type { PortfolioItem, QuoteResult } from "@/lib/site-data";
+import CartDrawer from "./CartDrawer";
+import type { CartLine, PortfolioItem, QuoteResult } from "@/lib/site-data";
+
+const STORAGE_KEY = "ss-cart";
 
 export default function Site() {
-  const [cart, setCart] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const hydrated = useRef(false);
 
-  function flash(msg: string) {
-    setToast(msg);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 2600);
-  }
+  // Restore the cart from a previous visit (client-only, after first paint).
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setCart(JSON.parse(raw) as CartLine[]);
+    } catch {
+      // ignore corrupt/unavailable storage — start with an empty box
+    }
+    hydrated.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // storage may be full or blocked — non-fatal
+    }
+  }, [cart]);
+
+  const cartCount = cart.reduce((sum, l) => sum + l.qty, 0);
+  const quantities = Object.fromEntries(
+    cart.filter((l) => l.id.startsWith("item:")).map((l) => [l.title, l.qty]),
+  );
 
   function nav(id: string) {
     if (id === "top") {
@@ -35,39 +56,66 @@ export default function Site() {
     }
   }
 
+  function addLine(line: Omit<CartLine, "qty">) {
+    setCart((prev) => {
+      const i = prev.findIndex((l) => l.id === line.id);
+      if (i === -1) return [...prev, { ...line, qty: 1 }];
+      return prev.map((l, j) => (j === i ? { ...l, qty: l.qty + 1 } : l));
+    });
+  }
+
+  function inc(id: string) {
+    setCart((prev) => prev.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l)));
+  }
+
+  function dec(id: string) {
+    setCart((prev) =>
+      prev.flatMap((l) => {
+        if (l.id !== id) return [l];
+        return l.qty <= 1 ? [] : [{ ...l, qty: l.qty - 1 }];
+      }),
+    );
+  }
+
   function addItem(it: PortfolioItem) {
-    setCart((c) => c + 1);
-    flash("Added " + it.title + " to your box");
+    addLine({ id: "item:" + it.title, title: it.title, img: it.img, unitPrice: it.priceValue });
+  }
+
+  function removeItem(it: PortfolioItem) {
+    dec("item:" + it.title);
   }
 
   function quote(q: QuoteResult) {
-    flash("Quote saved — $" + q.total + ". We'll confirm within a day.");
-    nav("order");
+    addLine({
+      id: "quote:" + [q.size, q.tiers, q.filling, q.decor, q.rush].join("-"),
+      title: "Custom Cake",
+      detail: q.summary,
+      img: "/assets/products/cake.webp",
+      unitPrice: q.total,
+    });
+    setDrawerOpen(true);
   }
 
   return (
     <>
       <div className="rose-top">
-        <NavBar
-          onNav={nav}
-          cartCount={cart}
-          onCart={() => flash(cart ? cart + " item(s) in your box" : "Your box is empty")}
-        />
+        <NavBar onNav={nav} cartCount={cartCount} onCart={() => setDrawerOpen(true)} />
         <Hero onExplore={() => nav("portfolio")} />
       </div>
-      <PortfolioGallery onAdd={addItem} />
+      <PortfolioGallery quantities={quantities} onAdd={addItem} onRemove={removeItem} />
       <CakeCalculator onQuote={quote} />
       <AboutBand />
       <Footer onNav={nav} />
 
-      <div className={"ss-toast" + (toast ? " show" : "")} role="status" aria-live="polite">
-        {toast && (
-          <>
-            <Check size={18} strokeWidth={2} />
-            {toast}
-          </>
-        )}
-      </div>
+      <CartDrawer
+        open={drawerOpen}
+        cart={cart}
+        onClose={() => setDrawerOpen(false)}
+        onInc={inc}
+        onDec={dec}
+        onClear={() => setCart([])}
+        onPlaceOrder={() => setCart([])}
+      />
     </>
   );
 }

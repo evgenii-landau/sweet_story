@@ -9,14 +9,31 @@ type FooterProps = {
   onNav: (id: string) => void;
 };
 
-function Line({ icon: Icon, text }: { icon: LineIcon; text: string }) {
-  return (
-    <div style={footStyles.line}>
+function Line({ icon: Icon, text, href }: { icon: LineIcon; text: string; href?: string }) {
+  const inner = (
+    <>
       <Icon size={18} strokeWidth={1.6} color="var(--rose-600)" />
       <span className="ss-body" style={{ color: "var(--ink2)", fontSize: 15 }}>
         {text}
       </span>
-    </div>
+    </>
+  );
+
+  if (!href) {
+    return <div style={footStyles.line}>{inner}</div>;
+  }
+
+  const external = href.startsWith("http");
+  return (
+    <a
+      className="ss-foot__link"
+      style={footStyles.line}
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      {inner}
+    </a>
   );
 }
 
@@ -30,7 +47,7 @@ export default function Footer({ onNav }: FooterProps) {
             <img
               className="emblem"
               style={{ width: 48, height: 48, color: "var(--rose-700)" }}
-              src="/assets/emblem-cupcake.svg"
+              src="/assets/small_photos/logo.webp"
               alt=""
             />
             <span
@@ -49,13 +66,13 @@ export default function Footer({ onNav }: FooterProps) {
           <div style={footStyles.colHead}>Visit</div>
           <Line icon={MapPin} text="By appointment · Paris 11e" />
           <Line icon={Clock} text="Tue–Sat · 9:00–18:00" />
-          <Line icon={Phone} text="+33 1 23 45 67 89" />
+          <Line icon={Phone} text="+33 1 23 45 67 89" href="tel:+33123456789" />
         </div>
 
         <div style={footStyles.col}>
           <div style={footStyles.colHead}>Follow</div>
-          <Line icon={Instagram} text="@sweetstory.paris" />
-          <Line icon={Mail} text="hello@sweetstory.fr" />
+          <Line icon={Instagram} text="@sweetstory.paris" href="https://instagram.com/sweetstory.paris" />
+          <Line icon={Mail} text="hello@sweetstory.fr" href="mailto:hello@sweetstory.fr" />
         </div>
 
         <div style={footStyles.ctaCol}>
@@ -63,7 +80,7 @@ export default function Footer({ onNav }: FooterProps) {
             Ready to order?
           </div>
           <p className="ss-small" style={{ color: "var(--ink3)", margin: "0 0 16px" }}>
-            Price your cake, then send the quote — I&apos;ll confirm within a day.
+            Price your cake, then send the quote. I&apos;ll confirm within a day.
           </p>
           <button className="ss-btn ss-btn--rose" onClick={() => onNav("calculator")}>
             Open the calculator

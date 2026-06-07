@@ -41,21 +41,26 @@
   background: var(--glass-fill);
 }
 
-@media (min-width: 761px) {
+/* The full desktop nav (logo + wordmark + links + actions) needs ~900px; below
+   that it would overflow, so the burger takes over at <=960px (tablets included). */
+@media (min-width: 961px) {
   .ss-nav__menu {
     display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .ss-nav-links {
+    display: none;
+  }
+  .ss-nav__burger {
+    display: inline-flex;
   }
 }
 
 @media (max-width: 760px) {
   .ss-nav-bar {
     padding: 18px 20px;
-  }
-  .ss-nav-links {
-    display: none;
-  }
-  .ss-nav__burger {
-    display: inline-flex;
   }
 }
 
@@ -77,8 +82,24 @@
   padding: 8px 56px 64px;
   text-align: center;
 }
+/* Both words (incoming + leaving) share one grid cell and the wrap is a clipped
+   window: the new word slides down into the slot from above while the previous
+   word is pushed straight down and out — it reads as one pressing the other. */
+.ss-hero__headline-wrap {
+  display: grid;
+  overflow: hidden;
+}
+.ss-hero__headline-wrap > .ss-hero__headline {
+  grid-area: 1 / 1;
+}
 .ss-hero__headline {
   white-space: nowrap;
+}
+.ss-hero__headline--in {
+  animation: ssPressIn 0.6s var(--ease-soft) both;
+}
+.ss-hero__headline--out {
+  animation: ssPressOut 0.6s var(--ease-soft) both;
 }
 .ss-hero__grid {
   display: grid;
@@ -98,12 +119,38 @@
   justify-self: end;
   text-align: left;
 }
+/* Scene + story switcher form one vertical unit so the tabs always read as the
+   slide's own control, directly beneath it, at every breakpoint. */
 .ss-hero__center {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+/* 3D stage: children are absolutely positioned around its centre and arranged
+   by GSAP. Perspective gives the receding side products honest depth. */
+.ss-hero__scene {
+  position: relative;
+  width: min(48vw, 700px);
+  height: min(42vw, 560px);
+  perspective: 1200px;
 }
 .ss-hero__product {
-  width: min(34vw, 460px);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: min(48vw, 700px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 40px 60px rgba(94, 34, 51, 0.45));
+  /* Before GSAP runs (or with JS off) only the default product shows centred. */
+  opacity: 0;
+}
+.ss-hero__product:first-child {
+  opacity: 1;
 }
 
 @media (max-width: 1000px) {
@@ -117,6 +164,10 @@
   }
   .ss-hero__center {
     order: 1;
+  }
+  .ss-hero__scene {
+    width: min(88vw, 540px);
+    height: min(80vw, 460px);
   }
   .ss-hero__col--intro {
     order: 2;
@@ -132,7 +183,14 @@
     text-align: left;
   }
   .ss-hero__product {
-    width: min(64vw, 380px);
+    width: min(88vw, 540px);
+    top: 50%;
+  }
+}
+
+@media (max-width: 931px) {
+  .ss-hero__product {
+    width: min(88vw, 540px);
   }
 }
 

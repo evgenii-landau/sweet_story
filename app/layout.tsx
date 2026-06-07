@@ -18,9 +18,9 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  title: "Sweet Story — Private Pastry Chef",
+  title: "Sweet Story · Private Pastry Chef",
   description:
-    "Sweet Story — a private pastry chef. Baked with original Parisian recipes: cakes, macarons and croissants made to order. Price your cake instantly.",
+    "Sweet Story, a private pastry chef. Baked with original Parisian recipes: cakes, macarons and croissants made to order. Price your cake instantly.",
 };
 
 export default function RootLayout({

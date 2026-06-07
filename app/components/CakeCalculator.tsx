@@ -92,7 +92,7 @@ export default function CakeCalculator({ onQuote }: CakeCalculatorProps) {
     <section id="calculator" className="ss-calc" style={calcStyles.section}>
       <div style={calcStyles.inner}>
         <div style={calcStyles.head}>
-          <span className="ss-eyebrow" style={{ color: "var(--gold-300)" }}>
+          <span className="ss-eyebrow" style={{ color: "var(--cream-200)" }}>
             No more back-and-forth
           </span>
           <h2 className="ss-h1" style={calcStyles.title}>
@@ -159,7 +159,7 @@ export default function CakeCalculator({ onQuote }: CakeCalculatorProps) {
                 style={{ width: 18, height: 18, accentColor: "var(--rose-600)" }}
               />
               <span className="ss-label" style={{ color: "var(--rose-900)" }}>
-                Rush order — ready in under a week{" "}
+                Rush order: ready in under a week{" "}
                 <span style={{ color: "var(--ink3)", fontWeight: 500 }}>(+20%)</span>
               </span>
             </label>
@@ -183,12 +183,30 @@ export default function CakeCalculator({ onQuote }: CakeCalculatorProps) {
             <button
               className="ss-btn ss-btn--rose"
               style={{ width: "100%", justifyContent: "center", marginTop: 18 }}
-              onClick={() => onQuote({ size, tiers, filling, decor, rush, total })}
+              onClick={() =>
+                onQuote({
+                  size,
+                  tiers,
+                  filling,
+                  decor,
+                  rush,
+                  total,
+                  summary: [
+                    sizeObj.label,
+                    isTier ? tiers + " tiers" : null,
+                    fillingObj.label,
+                    decorObj.label,
+                    rush ? "rush" : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                })
+              }
             >
               Request this quote
             </button>
             <p className="ss-small" style={{ color: "var(--ink3)", textAlign: "center", margin: "12px 0 0" }}>
-              Estimate only — final quote confirmed by the chef.
+              Estimate only. Final quote confirmed by the chef.
             </p>
           </aside>
         </div>

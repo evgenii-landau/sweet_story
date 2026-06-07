@@ -48,6 +48,37 @@ body {
     opacity: 1;
   }
 }
+/* Headline switch: the new word slides down into the slot from above, pushing
+   the previous word a full line down and out of the clipped window. */
+@keyframes ssPressIn {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ssPressOut {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- KEYBOARD FOCUS ---------- */
+/* Visible ring for keyboard users only. Dark on light surfaces; switched to white
+   on the rose-world surfaces so it always clears 3:1 against the backdrop. */
+:focus-visible {
+  outline: 2px solid var(--rose-900);
+  outline-offset: 3px;
+}
+.rose-top :focus-visible,
+.ss-calc :focus-visible,
+.ss-about :focus-visible {
+  outline-color: #fff;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -55,27 +86,4 @@ body {
   *::after {
     animation: none !important;
   }
-}
-
-/* ---------- TOAST ---------- */
-.ss-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 32px;
-  transform: translateX(-50%) translateY(120%);
-  background: var(--rose-900);
-  color: #fff;
-  font-family: var(--font-body);
-  font-weight: 700;
-  padding: 15px 24px;
-  border-radius: var(--r-pill);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 100;
-  transition: transform 0.4s var(--ease-petal);
-}
-.ss-toast.show {
-  transform: translateX(-50%) translateY(0);
 }

@@ -36,13 +36,13 @@ export default function NavBar({ onNav, cartCount = 0, onCart }: NavBarProps) {
 
   return (
     <nav className="ss-nav-bar" style={navStyles.bar}>
-      <a className="ss-nav-logo" style={navStyles.logo} onClick={() => go("top")}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative inline SVG emblem */}
-        <img className="emblem" style={{ width: 46, height: 46 }} src="/assets/emblem-cupcake.svg" alt="" />
+      <button type="button" className="ss-nav-logo" style={navStyles.logo} onClick={() => go("top")} aria-label="Sweet Story, back to top">
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand emblem */}
+        <img className="emblem" style={{ width: 55, height: 55 }} src="/assets/small_photos/logo.webp" alt="" />
         <span className="ss-wordmark" style={navStyles.wm}>
           Sweet Story
         </span>
-      </a>
+      </button>
 
       <div className="ss-nav-links ss-nav">
         {LINKS.map(([id, label]) => (

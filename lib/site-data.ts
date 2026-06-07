@@ -1,39 +1,41 @@
+export type HeroFeature = { img: string; title: string; sub: string; cta?: string };
+
 export type HeroStory = {
   id: string;
   word: string;
   img: string;
-  features: [title: string, sub: string][];
+  features: HeroFeature[];
 };
 
 export const HERO_STORIES: HeroStory[] = [
   {
     id: "macaron",
     word: "Chic Cravings",
-    img: "/assets/products/macaron-stack.jpg",
+    img: "/assets/products/macaron.webp",
     features: [
-      ["Classic Box", "Delicate berry mix"],
-      ["Festive Box", "Designer packaging"],
-      ["Custom Box", "Personalized design"],
+      { img: "/assets/small_photos/berries_small.webp", title: "Classic Box", sub: "Delicate berry mix" },
+      { img: "/assets/small_photos/macaron_small.webp", title: "Festive Box", sub: "Designer packaging" },
+      { img: "/assets/small_photos/macaroons_small.webp", title: "Custom Box", sub: "Personalized design & flavors", cta: "See Details" },
     ],
   },
   {
     id: "croissant",
     word: "Layers of Love",
-    img: "/assets/products/croissant.jpg",
+    img: "/assets/products/croissant.webp",
     features: [
-      ["Classic", "For a breakfast"],
-      ["Delicate", "With creamy filling"],
-      ["For just $6", "Breakfast at our bakery"],
+      { img: "/assets/small_photos/cup_of_coffee_small.webp", title: "Classic", sub: "For a breakfast" },
+      { img: "/assets/small_photos/butter_small.webp", title: "Delicate", sub: "With creamy filling" },
+      { img: "/assets/small_photos/croissant_coffee_small.webp", title: "For just $6", sub: "Breakfast at our bakery", cta: "See Details" },
     ],
   },
   {
     id: "donut",
     word: "Sweet Circles",
-    img: "/assets/products/donut-heart.jpg",
+    img: "/assets/products/donuts.webp",
     features: [
-      ["Jam Session", "Juicy strawberries"],
-      ["Dark Kiss", "Melting chocolate"],
-      ["From $18", "King Size Box"],
+      { img: "/assets/small_photos/strawberry_small.webp", title: "Jam Session", sub: "Juicy strawberries" },
+      { img: "/assets/small_photos/chocolatte_small.webp", title: "Dark Kiss", sub: "Melting chocolate" },
+      { img: "/assets/small_photos/donuts_small.webp", title: "From $18", sub: "King Size Box", cta: "Buy Now" },
     ],
   },
 ];
@@ -45,39 +47,56 @@ export type PortfolioItem = {
   title: string;
   desc: string;
   price: string;
+  // Numeric unit price used for cart totals; `price` stays the display string.
+  priceValue: number;
 };
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    img: "/assets/products/macaron-stack.jpg",
+    img: "/assets/products/macaron.webp",
     chip: "Chef's Pick",
     chipGold: true,
     title: "Rose Macarons",
     desc: "Almond shells, rose-petal cream, natural fruit.",
     price: "From $24",
+    priceValue: 24,
   },
   {
-    img: "/assets/products/croissant.jpg",
+    img: "/assets/products/croissant.webp",
     chip: "Bestseller",
     title: "Butter Croissant",
     desc: "36-hour laminated Parisian dough.",
     price: "$6",
+    priceValue: 6,
   },
   {
-    img: "/assets/products/donut-heart.jpg",
+    img: "/assets/products/donuts.webp",
     chip: "New",
     title: "Glazed Hearts",
     desc: "Brioche donuts, strawberry & dark glaze.",
     price: "From $18",
+    priceValue: 18,
   },
   {
-    img: "/assets/products/macaron-stack.jpg",
+    img: "/assets/products/cake.webp",
     chip: "Custom",
     title: "Celebration Cake",
-    desc: "Made to order — see the calculator below.",
+    desc: "Made to order: see the calculator below.",
     price: "From $80",
+    priceValue: 80,
   },
 ];
+
+// A single line in the cart — portfolio products and configured cake quotes both
+// normalise to this shape so add/remove/total logic stays uniform.
+export type CartLine = {
+  id: string;
+  title: string;
+  detail?: string;
+  img: string;
+  unitPrice: number;
+  qty: number;
+};
 
 export type CakeOption = {
   id: string;
@@ -119,4 +138,6 @@ export type QuoteResult = {
   decor: string;
   rush: boolean;
   total: number;
+  // Human-readable one-line config, e.g. '8" round · 2 tiers · Berry · rush'.
+  summary: string;
 };
